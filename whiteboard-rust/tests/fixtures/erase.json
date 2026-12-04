@@ -1,0 +1,1 @@
+{"kind":"erase","id":{"senderPeerKey":"pkA","senderSequence":6},"stamp":{"lamport":6,"peerKey":"pkA","senderSequence":6},"path":[{"x":50,"y":0},{"x":50,"y":500}],"radius":40,"gestureId":"pkA:6"}

@@ -1,0 +1,2 @@
+demopkA (ZÉ
+Æ{"kind":"profile","id":{"senderPeerKey":"pkA","senderSequence":8},"stamp":{"lamport":8,"peerKey":"pkA","senderSequence":8},"profile":{"peerKey":"pkA","displayName":"Ada ðŸŽ¨","colorArgb":-16754760}}

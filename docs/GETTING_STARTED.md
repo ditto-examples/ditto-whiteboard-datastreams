@@ -4,6 +4,12 @@ This guide assumes no prior Ditto or Data Streams experience. You will first run
 the app as a local whiteboard, then connect two physical devices and trace one
 drawing stroke through the code.
 
+For the Rust desktop example, follow the separate
+[Rust quickstart](../whiteboard-rust/README.md). Its local preview builds with a
+locked SDK-free workspace; real collaboration targets a pinned Rust SDK 5.4 main nightly
+and remains pending. Rust loads credentials at runtime from environment variables
+or an explicitly selected `--env` file.
+
 ## 1. Prerequisites
 
 - Android Studio with its bundled JDK 17, or another JDK 17 installation

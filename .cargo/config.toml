@@ -1,0 +1,3 @@
+[registries.ditto-ca]
+index = "sparse+https://ditto-273076074331.d.codeartifact.us-east-1.amazonaws.com/cargo/cargo/"
+credential-provider = "cargo:token"

@@ -19,3 +19,9 @@ Notes.md
 
 # Optional custom DittoSwift xcframework output; normal builds use the public Swift package.
 whiteboard-apple/Frameworks/
+
+# Rust build outputs and per-instance identity/profile/clock metadata.
+**/target/
+.whiteboard-rust/
+whiteboard-rust/.whiteboard-rust/
+whiteboard-rust/sdk-build.log

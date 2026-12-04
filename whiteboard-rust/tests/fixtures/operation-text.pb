@@ -1,0 +1,2 @@
+demopkA (Zš
+—{"kind":"commit","id":{"senderPeerKey":"pkA","senderSequence":5},"stamp":{"lamport":5,"peerKey":"pkA","senderSequence":5},"boardObject":{"kind":"text","id":{"origin":{"senderPeerKey":"pkA","senderSequence":5},"fragmentDigest":""},"stamp":{"lamport":5,"peerKey":"pkA","senderSequence":5},"colorArgb":-16754760,"anchor":{"x":10,"y":20},"text":"cafÃ© ðŸŽ¨ / \"\\â€¨","size":48,"font":"serif"},"gestureId":"g4"}

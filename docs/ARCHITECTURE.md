@@ -4,6 +4,17 @@ This page explains how the Whiteboard app is put together and, specifically, **h
 
 > API reference: [`DittoDataStreams.md`](../DittoDataStreams.md) · usage guide: [`SKILL.md`](../SKILL.md)
 
+The Rust desktop implementation lives in [`whiteboard-rust/`](../whiteboard-rust/README.md).
+Its egui canvas submits bounded commands to one session owner and reads immutable
+views. The core owns canonical operations, reducer, clocks and previews; the
+transport separates SDK stream workers from digest/snapshot recovery. Durable
+clock admission precedes snapshot acknowledgment. Snapshot decoding runs off
+ingress threads, with one global hydration slot and bounded buffered operations.
+The SDK adapter targets the pinned 5.4 main nightly with provisional mappings; pure convergence and
+cross-language fixture checks pass, while SDK-backed behavior remains pending.
+See [the integration contract](../whiteboard-rust/SDK_CONTRACT.md) for ownership,
+queue bounds, LAN configuration, cancellation and teardown details.
+
 ---
 
 ## 1. Layers & data flow

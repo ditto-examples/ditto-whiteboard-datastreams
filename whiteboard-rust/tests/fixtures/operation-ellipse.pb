@@ -1,0 +1,2 @@
+demopkA (Zˆ
+…{"kind":"commit","id":{"senderPeerKey":"pkA","senderSequence":4},"stamp":{"lamport":4,"peerKey":"pkA","senderSequence":4},"boardObject":{"kind":"ellipse","id":{"origin":{"senderPeerKey":"pkA","senderSequence":4},"fragmentDigest":""},"stamp":{"lamport":4,"peerKey":"pkA","senderSequence":4},"colorArgb":-16754760,"width":10,"start":{"x":10,"y":20},"end":{"x":300,"y":400}},"gestureId":"g3"}

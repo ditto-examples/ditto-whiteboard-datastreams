@@ -1,0 +1,76 @@
+name: Rust verification
+
+on:
+  pull_request:
+    paths:
+      - "whiteboard-rust/**"
+      - ".cargo/config.toml"
+      - "whiteboard/app/src/main/java/com/ditto/whiteboard/domain/**"
+      - "whiteboard/app/src/main/java/com/ditto/whiteboard/protocol/**"
+      - "whiteboard/app/src/main/proto/**"
+      - "whiteboard-apple/Packages/WhiteboardCore/**"
+      - ".github/workflows/rust.yml"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sdk-free:
+    name: Core, desktop preview, and platform fixtures
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.91.0
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Check SDK-free manifest mirrors
+        run: python3 whiteboard-rust/scripts/check-harness.py
+      - name: Check formatting (including SDK source)
+        run: cargo fmt --manifest-path whiteboard-rust/Cargo.toml --all -- --check
+      - name: Lint SDK-free source
+        run: >-
+          cargo clippy --manifest-path whiteboard-rust/sdk-free/Cargo.toml
+          --workspace --all-targets --locked --no-default-features -- -D warnings
+      - name: Test core, recovery, and canvas
+        run: >-
+          cargo test --manifest-path whiteboard-rust/sdk-free/Cargo.toml
+          --workspace --locked --no-default-features
+      - name: Build desktop preview
+        run: >-
+          cargo build --manifest-path whiteboard-rust/sdk-free/Cargo.toml
+          --locked -p whiteboard-app
+      - name: Export Swift and verify Kotlin fixtures
+        run: |
+          python3 whiteboard-rust/scripts/export-fixtures.py
+          python3 whiteboard-rust/scripts/verify-kotlin-fixtures.py
+          git diff --exit-code -- whiteboard-rust/tests/fixtures
+
+  sdk-54:
+    name: SDK main nightly build (requires CodeArtifact authentication)
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.91.0
+        with:
+          components: clippy
+      - name: Build, test, and lint the pinned SDK nightly
+        run: python3 whiteboard-rust/scripts/check-sdk.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rust-sdk-54-build-evidence
+          path: |
+            whiteboard-rust/sdk-build.log
+            whiteboard-rust/Cargo.lock
+          if-no-files-found: warn
